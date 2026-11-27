@@ -1,0 +1,103 @@
+{
+  "entidades": [
+    {
+      "id": "e1",
+      "nombre": "Profesor",
+      "atributos": [
+        "dni",
+        "nombre",
+        "despacho"
+      ],
+      "clave": [
+        "dni"
+      ],
+      "x": 95,
+      "y": 170
+    },
+    {
+      "id": "e2",
+      "nombre": "Asignatura",
+      "atributos": [
+        "código",
+        "nombre",
+        "créditos",
+        "dni_profesor"
+      ],
+      "clave": [
+        "código"
+      ],
+      "foranea": [
+        "dni_profesor"
+      ],
+      "x": 455,
+      "y": 170
+    },
+    {
+      "id": "e3",
+      "nombre": "Alumno",
+      "atributos": [
+        "dni",
+        "nombre",
+        "email"
+      ],
+      "clave": [
+        "dni"
+      ],
+      "x": 830,
+      "y": 170
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "r1",
+      "nombre": "Imparte",
+      "atributos": [],
+      "x": 275,
+      "y": 170,
+      "conexiones": [
+        {
+          "entidad": "e1",
+          "cardinalidad": "1",
+          "obligatoria": true
+        },
+        {
+          "entidad": "e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "nombre": "Matrícula",
+      "atributos": [
+        "código",
+        "dni_alumno",
+        "nota",
+        "curso"
+      ],
+      "clave": [
+        "código",
+        "dni_alumno"
+      ],
+      "foranea": [
+        "código",
+        "dni_alumno"
+      ],
+      "x": 640,
+      "y": 170,
+      "conexiones": [
+        {
+          "entidad": "e2",
+          "cardinalidad": "N",
+          "obligatoria": false
+        },
+        {
+          "entidad": "e3",
+          "cardinalidad": "M",
+          "obligatoria": true
+        }
+      ]
+    }
+  ]
+}
